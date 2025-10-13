@@ -15,7 +15,7 @@ export function useSendOtp() {
   return useMutation({
     mutationFn: async (phone: string) => {
       const res = await apiRequest("POST", "/api/auth/send-otp", { phone });
-      return res;
+      return res.json();
     },
   });
 }
@@ -24,7 +24,7 @@ export function useVerifyOtp() {
   return useMutation({
     mutationFn: async ({ phone, otp }: { phone: string; otp: string }) => {
       const res = await apiRequest("POST", "/api/auth/verify-otp", { phone, otp });
-      return res;
+      return res.json();
     },
   });
 }

@@ -15,6 +15,7 @@ import Checkout from "@/pages/checkout";
 import Orders from "@/pages/orders";
 import Subscriptions from "@/pages/subscriptions";
 import Profile from "@/pages/profile";
+import Addresses from "@/pages/addresses";
 
 function ProtectedRoute({ component: Component }: { component: () => JSX.Element }) {
   const { user } = useAuth();
@@ -57,6 +58,9 @@ function Router() {
         </Route>
         <Route path="/profile">
           {() => <ProtectedRoute component={Profile} />}
+        </Route>
+        <Route path="/addresses">
+          {() => <ProtectedRoute component={Addresses} />}
         </Route>
         <Route component={NotFound} />
       </Switch>
